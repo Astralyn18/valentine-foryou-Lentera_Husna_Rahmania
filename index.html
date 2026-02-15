@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY VALENTINE PRINCESSS!!!!!</title>
+    <style>
+        :root {
+            --pink-light: #ffdeeb;
+            --pink-main: #ff85a2;
+            --pink-dark: #ff4d6d;
+            --pink-pastel: #ffb7ce;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* TUKAR: benarkan scroll untuk Page 3 yang panjang */
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(-45deg, #ffdeeb, #f9f9f9, #ffb6c1, #ffe4e1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #melody-follower {
+            position: fixed;
+            width: 60px;
+            pointer-events: none;
+            z-index: 999;
+            transition: transform 0.1s ease-out;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, white, var(--pink-main));
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fly 0.8s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fly {
+            0% { transform: scale(1) translate(0, 0); opacity: 1; }
+            100% { transform: scale(0) translate(var(--x), var(--y)); opacity: 0; }
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* TUKAR: min-height supaya Page 3 boleh scroll ke bawah */
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .active { display: flex; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+            border: 2px solid white;
+            max-width: 90%;
+            position: relative;
+            overflow: hidden;
+            /* TUKAR: Tambah margin auto supaya tetap di tengah bila scroll */
+            margin: 20px auto;
+        }
+
+        /* PAGE 1: Password Please Warna Merah Pink Kedip */
+        #status-text {
+            color: #ff1493; /* Warna Deep Pink/Merah Pink */
+            animation: blink 0.8s linear infinite;
+            font-weight: bold;
+        }
+
+        .scrolling-wrapper {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 10px;
+        }
+
+        .moving-text {
+            display: inline-block;
+            font-weight: bold;
+            color: var(--pink-pastel);
+            font-size: 22px;
+            animation: scrollText 10s linear infinite, blink 1s linear infinite;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* PAGE 2: Animasi Setiap Saat Bergerak & Kedip */
+        .moving-pink-text {
+            display: inline-block;
+            font-weight: bold;
+            color: var(--pink-dark);
+            font-size: 14px;
+            animation: scrollText 12s linear infinite, blink 1s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .photo-container {
+            width: 100%;
+            overflow: hidden;
+            margin: 5px 0;
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+
+        .photo-strip {
+            display: flex;
+            gap: 10px;
+            width: max-content;
+        }
+
+        .photo-strip img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid white;
+            flex-shrink: 0;
+        }
+
+        .move-left { animation: scrollLeft 15s linear infinite; }
+        .move-right { animation: scrollRight 15s linear infinite; }
+
+        @keyframes scrollLeft { 0% { margin-left: 0; } 100% { margin-left: -50%; } }
+        @keyframes scrollRight { 0% { margin-left: -50%; } 100% { margin-left: 0; } }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--pink-main);
+            outline: none;
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover { background-color: var(--pink-dark); }
+
+        .melody-img { width: 120px; margin-bottom: 15px; }
+
+        #typewriter {
+            font-size: 18px;
+            color: var(--pink-dark);
+            min-height: 1.5em;
+            font-weight: bold;
+            padding: 10px;
+            line-height: 1.5;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        .blinking { animation: blink 1s linear infinite; }
+    </style>
+</head>
+<body onclick="createSparkle(event)">
+
+    <audio id="myAudio" loop>
+        <source src="Bentang Jarak Asmara.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="cryAudio">
+        <source src="Kucing nangis.mp3" type="audio/mpeg">
+    </audio>
+
+    <img src="melody mouse.png" id="melody-follower" alt="Melody">
+
+    <div id="page1" class="page active">
+        <div class="card">
+            <img id="login-melody" class="melody-img" src="hallo.png" alt="Melody">
+            <h2 id="status-text">Password Please? ♡</h2>
+            <div id="input-container">
+                <input type="text" id="passInput" placeholder="Sini sayang">
+                <br>
+                <button id="main-button" onclick="checkPassword()">Are u sure???</button>
+            </div>
+            <button id="retry-button" style="display: none; margin-top: 10px;" onclick="resetLogin()">ayo dong masukkin yang bener password nya</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="card">
+            <div class="scrolling-wrapper">
+                <span class="moving-text">I LOVEEEEE YOUUU SAYANGGKUUU ♡ I LOVEEEEE YOUUU SAYANGGKUUU ♡</span>
+            </div>
+            <h2 style="color: var(--pink-dark); margin: 5px 0;">♡</h2>
+            <div class="photo-container">
+                <div class="photo-strip move-left">
+                    <img src="1.png"><img src="2.png"><img src="3.png"><img src="4.png">
+                    <img src="1.png"><img src="2.png"><img src="3.png"><img src="4.png">
+                </div>
+            </div>
+            <div class="photo-container">
+                <div class="photo-strip move-right">
+                    <img src="5.png"><img src="6.png"><img src="7.png"><img src="8.png">
+                    <img src="5.png"><img src="6.png"><img src="7.png"><img src="8.png">
+                </div>
+            </div>
+            
+            <div class="scrolling-wrapper">
+                <span class="moving-pink-text">SETIAP SAAT DENGAN MU ADALAH ANUGERAH YANG TERINDAH HEHEHEHE</span>
+            </div>
+
+            <button onclick="nextPage(3)">hayoo penasaran yaa apa selanjutnyaaa</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="card">
+            <img class="melody-img" src="happy.png" alt="Melody Love">
+            <div id="typewriter"></div>
+            <br>
+            <button onclick="restart()">Kembali</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('myAudio');
+        const cryAudio = document.getElementById('cryAudio');
+        const follower = document.getElementById('melody-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+            follower.style.transform = `translate(-50%, -50%) translateY(${Math.sin(Date.now()/200)*10}px)`;
+        });
+
+        function createSparkle(e) {
+            for(let i=0; i<8; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.style.left = e.pageX + 'px';
+                s.style.top = e.pageY + 'px';
+                s.style.setProperty('--x', (Math.random()*100 - 50) + 'px');
+                s.style.setProperty('--y', (Math.random()*100 - 50) + 'px');
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 800);
+            }
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById('passInput').value;
+            const status = document.getElementById('status-text');
+            const melodyImg = document.getElementById('login-melody');
+            const retryBtn = document.getElementById('retry-button');
+            const inputCont = document.getElementById('input-container');
+            
+            if(pass.toUpperCase() === "05 MAY 2025") { 
+                audio.play();
+                cryAudio.pause();
+                nextPage(2);
+            } else {
+                melodyImg.src = "sad.png"; 
+                status.innerText = "NGAMBEKKK ARGHHH PRINCESS SALAH MASUKIN PASSWORD HMPH!!!";
+                status.style.color = "red";
+                status.classList.add('blinking');
+                inputCont.style.display = "none";
+                retryBtn.style.display = "inline-block";
+                cryAudio.play();
+            }
+        }
+
+        function resetLogin() {
+            const status = document.getElementById('status-text');
+            const melodyImg = document.getElementById('login-melody');
+            const retryBtn = document.getElementById('retry-button');
+            const inputCont = document.getElementById('input-container');
+            
+            melodyImg.src = "hallo.png";
+            status.innerText = "Password Please? ♡";
+            status.style.color = "#ff1493"; // Kekalkan warna merah pink
+            status.classList.remove('blinking');
+            document.getElementById('passInput').value = "";
+            inputCont.style.display = "block";
+            retryBtn.style.display = "none";
+            cryAudio.pause();
+            cryAudio.currentTime = 0;
+        }
+
+        function nextPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            // Reset scroll ke atas bila tukar page
+            window.scrollTo(0, 0);
+            if(pageNum === 3) startTypewriter();
+        }
+
+        const messages = [
+            "Happy Valentine’s Day, my love 🤍!!!",
+            "It’s crazy how we’ve reached this point tanpa kita sadar pun masa berlalu begitu cepat ya sayang..",
+            "dari awal sampai sekarang, we’ve been through so much together.. semua trial and tribulation yang kita hadapi untuk protect hubungan kita buat aku makin yakin that u’re the one I want to fight for...",
+            "my love for u tetap rooted deep in my heart and soul, no matter what..",
+            "LDR ini emang ga mudah.. ada hari yang rasa sunyi, ada malam yang cuma boleh meluk handphone instead of u 🥹",
+            "but even with the distance,I still feel u so close to me so close.. every call, every text, every “I miss you” means everything..",
+            "jarak cuma angka because emotionally and spiritually, we’re always side by side and side.",
+            "loving each other, aku bangga dengan kita.. bangga karna kita berani, kita sabar, dan kita tetap pilih each other every single day..",
+            "CINTA kita bukan sekadar sweet words, tapi tentang loyalty, understanding dan saling jaga hati.. dunia mungkin ga selalu faham but we understand each other and that’s enough...",
+            "I pray one day distance ini hanya cuma jadi cerita lama.. Wait jangan overthinking dulu yeee aku belum habis ngomong...",
+            "I pray we get to close the gap and finally wake up next to each other, no screens, no countdowns, just us😿... Sampai hari itu tiba, please remember my heart is urs.",
+            "Love you endlessly, my everything 🤍✨"
+        ];
+
+        let lineIndex = 0;
+        let charIndex = 0;
+
+        function startTypewriter() {
+            const container = document.getElementById('typewriter');
+            container.innerHTML = ""; 
+            lineIndex = 0;
+            charIndex = 0;
+
+            function type() {
+                if (lineIndex < messages.length) {
+                    let currentLine = messages[lineIndex];
+                    if (charIndex < currentLine.length) {
+                        container.innerHTML += currentLine.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(type, 35); 
+                    } else {
+                        container.innerHTML += "<br>"; 
+                        lineIndex++;
+                        charIndex = 0;
+                        setTimeout(type, 500);
+                    }
+                }
+            }
+            type();
+        }
+
+        function restart() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
